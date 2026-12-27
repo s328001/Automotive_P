@@ -13,8 +13,9 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 from enum import IntEnum
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 
 class Session(IntEnum):
@@ -61,6 +62,8 @@ DTC_STATUS_ACTIVE = 0x09  # testFailed + confirmedDTC
 DTC_STATUS_AVAILABILITY = 0xFF
 
 MAX_KEY_ATTEMPTS = 3
+S3_TIMEOUT = 5.0  # Seconds of silence before falling back to the default session.
+LOCKOUT_DELAY = 10.0  # Seconds to wait after too many wrong keys.
 SECURITY_BYTES = 4
 SECURITY_MASK = 0x5A17C3E9  # Demo only. Real ECUs use proper cryptography.
 
@@ -110,7 +113,13 @@ def _did(request: bytes) -> Optional[int]:
 class UdsServer:
     """Handles UDS requests and keeps the ECU's diagnostic state."""
 
-    def __init__(self, check_order: Sequence[str] = DEFAULT_CHECK_ORDER) -> None:
+    def __init__(
+        self,
+        check_order: Sequence[str] = DEFAULT_CHECK_ORDER,
+        s3_timeout: float = S3_TIMEOUT,
+        lockout_delay: float = LOCKOUT_DELAY,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
         unknown = set(check_order) - set(DEFAULT_CHECK_ORDER)
         if unknown or len(check_order) != len(DEFAULT_CHECK_ORDER):
             raise ValueError(f"Invalid check order: {check_order}")
@@ -127,6 +136,11 @@ class UdsServer:
         self.unlocked = False
         self._seed: Optional[bytes] = None
         self._failed_attempts = 0
+        self.s3_timeout = s3_timeout
+        self.lockout_delay = lockout_delay
+        self._clock = clock  # Tests pass a fake clock so they never have to sleep.
+        self._last_request = clock()
+        self._locked_until = 0.0
 
     # Helpers for tests and the simulator ---------------------------------
 
@@ -148,6 +162,7 @@ class UdsServer:
             return None
         sid = request[0]
         with self._lock:
+            self._update_timers()
             if sid not in _SERVICE_SESSIONS:
                 return self._negative(sid, Nrc.SERVICE_NOT_SUPPORTED)
             for check_name in self.check_order:
@@ -155,6 +170,21 @@ class UdsServer:
                 if nrc is not None:
                     return self._negative(sid, nrc)
             return self._execute(sid, request)
+
+    def _update_timers(self) -> None:
+        """Apply anything that expired since the last request."""
+        now = self._clock()
+        if self.session != Session.DEFAULT and now - self._last_request >= self.s3_timeout:
+            self._enter_session(Session.DEFAULT)
+        self._last_request = now  # Any request keeps the session alive.
+        if self._failed_attempts >= MAX_KEY_ATTEMPTS and now >= self._locked_until:
+            self._failed_attempts = 0
+
+    def _enter_session(self, session: Session) -> None:
+        """Changing session always locks security again."""
+        self.session = session
+        self.unlocked = False
+        self._seed = None
 
     @staticmethod
     def _negative(sid: int, nrc: Nrc) -> bytes:
@@ -249,9 +279,7 @@ class UdsServer:
 
     def _session_control(self, request: bytes) -> Optional[bytes]:
         subfunction = _subfunction(request)
-        self.session = Session(subfunction)
-        self.unlocked = False
-        self._seed = None
+        self._enter_session(Session(subfunction))
         if request[1] & SUPPRESS_POSITIVE_BIT:
             return None
         timing = bytes([0x00, 0x32, 0x01, 0xF4])  # P2 = 50 ms, P2* = 5000 ms
@@ -275,12 +303,10 @@ class UdsServer:
         self._seed = None
         if request[2:] != expected:
             self._failed_attempts += 1
-            nrc = (
-                Nrc.EXCEEDED_ATTEMPTS
-                if self._failed_attempts >= MAX_KEY_ATTEMPTS
-                else Nrc.INVALID_KEY
-            )
-            return self._negative(SID_SECURITY, nrc)
+            if self._failed_attempts < MAX_KEY_ATTEMPTS:
+                return self._negative(SID_SECURITY, Nrc.INVALID_KEY)
+            self._locked_until = self._clock() + self.lockout_delay
+            return self._negative(SID_SECURITY, Nrc.EXCEEDED_ATTEMPTS)
         self._failed_attempts = 0
         self.unlocked = True
         return bytes([positive, 0x02])

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagar Sharma</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Sagar Sharma is a test automation engineer working in Python and Playwright, now building and testing a simulated car ECU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#f5f3f0;--soft:#a8a29c;--line:#2b2927;
+--hill:#2a2725;--road:#1c1a19;--red:#ff5a45;--panel:#141312}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:21px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+code,.bytes{font-family:"Overpass Mono",Consolas,monospace}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{background:linear-gradient(#000 45%,#1d1816)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding:10px max(5vw,16px)}
+nav a{padding:10px 0;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:800}
+.intro{padding:clamp(24px,4vw,52px) max(5vw,16px) 12px}.intro p{font-size:20px;line-height:1.45;margin:16px 0 22px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none}
+.scene{display:block;width:100%;height:clamp(210px,35vw,480px)}
+.lead{font-size:19px;margin-top:14px}
+.demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:800;font-size:21px;padding:0;margin-bottom:8px}
+.demo label{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer}
+input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+label span{flex:1}label code{color:var(--soft)}
+select{font:16px Overpass,sans-serif;min-height:44px;width:100%;padding:8px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.req{background:var(--road);color:#fff;padding:16px 18px;border-radius:6px;margin-bottom:14px}.req .bytes{font-size:20px;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.ans{background:var(--panel);padding:16px 18px;border-radius:6px}.ans .bytes{display:block;font-size:24px;font-weight:600;line-height:1.3;margin:6px 0}
+.ans small{font-size:15px;display:block;line-height:1.35}.wrong{background:#c9281c;color:#fff}
+#verdict{font-weight:600;min-height:3.2em}
+.facts{background:var(--panel)}.facts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.facts b{display:block;font-size:clamp(44px,7vw,84px);line-height:1;font-weight:800;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.cols p{margin-top:12px}
+ol,dl{margin:24px 0 0;padding:0;list-style:none}ol li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between}
+ol span{color:var(--soft);white-space:nowrap}ol .now{font-weight:800}ol .now span{color:var(--red)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px)}
+dt{font-weight:800;font-size:21px}dd{margin:4px 0 0}time{color:var(--soft);font-size:15px}
+.log{background:var(--panel)}footer{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:6px clamp(24px,4vw,56px);padding:22px 0;border-bottom:1px solid var(--line)}
+.job span{color:var(--soft);display:block}.jobs{margin:28px 0 44px;border-top:1px solid var(--line)}
+.kit{margin-top:0}.kit dt{font-size:18px}.edu{margin-top:32px}
+#contact .btn{margin:22px 12px 0 0}
+footer{background:var(--road);color:#fff;padding:28px max(5vw,16px)}
+@media(max-width:720px){.demo,.cols,dl,.job{grid-template-columns:minmax(0,1fr)}.facts .in{gap:14px}.facts{font-size:15px;line-height:1.35}nav{gap:0 18px}nav a:first-child{flex-basis:100%;padding-bottom:0;min-height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main"><a href="#top">Sagar Sharma</a><a href="#work">Work</a><a href="#project">Project</a><a href="#next">Next</a><a href="#notes">Notes</a><a href="#contact" data-contact>Contact</a></nav>
+<div class="intro" id="top"><div class="in">
+<h1>I'm Sagar. I break software before your users do.</h1>
+<p>I'm a test automation engineer at Simform Solutions, working on payments, live auctions and ordering. Now I'm taking those skills to cars.</p>
+<a class="btn" href="#project">Try to break my ECU</a>
+</div></div>
+<svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red hatchback connected by a cable to a laptop showing a diagnostic error">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ee4a35"/><stop offset="1" stop-color="#b81f16"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f1f4"/><stop offset="1" stop-color="#6fa9b5"/></linearGradient>
+</defs>
+<circle cx="965" cy="110" r="66" fill="#f5ead8" opacity=".9"/>
+<path d="M0 250C150 170 270 190 400 235S690 160 850 205 1080 180 1200 225V420H0Z" fill="var(--hill)" opacity=".5"/>
+<path d="M0 300C180 235 330 270 520 285S900 235 1200 290V420H0Z" fill="var(--hill)"/>
+<path d="M0 340H1200V420H0Z" fill="var(--road)"/>
+<path d="M0 340H1200V346H0Z" fill="#fff" opacity=".25"/>
+<ellipse cx="520" cy="372" rx="310" ry="13" opacity=".45"/>
+<path d="M222 330C214 290 218 250 236 226L282 148C292 130 310 122 334 120 420 112 500 114 552 128 590 140 630 180 664 208 730 214 780 228 798 252 810 270 812 306 806 332Q804 340 792 340H238Q225 340 222 330Z" fill="url(#body)"/>
+<path d="M220 296C400 306 620 306 810 290 811 310 809 322 806 332Q804 340 792 340H238Q225 340 222 330Z" fill="#8d140e" opacity=".55"/>
+<path d="M300 138C400 116 500 118 550 132 588 146 626 184 658 209" fill="none" stroke="#ffb6a6" stroke-width="5" stroke-linecap="round"/>
+<path d="M272 208 304 154Q310 144 324 143L416 138V210Z" fill="url(#glass)"/>
+<path d="M432 137C480 135 520 138 544 148 574 162 602 190 622 212L432 210Z" fill="url(#glass)"/>
+<path d="M338 143 366 141 330 209 302 209ZM474 137 494 138 466 210 446 210Z" fill="#fff" opacity=".4"/>
+<path d="M424 138V322M424 322H600Q628 300 632 214" fill="none" stroke="#8d140e" stroke-width="3"/>
+<path d="M446 238H478M298 238H330" stroke="#8d140e" stroke-width="7" stroke-linecap="round"/>
+<path d="M604 208q-4-22 18-22 16 0 16 22Z" fill="#a51c13"/>
+<path d="M752 236Q786 240 797 262L764 262Q750 254 752 236Z" fill="#fff6cf"/><path d="M228 244 246 244 242 278 220 278Z" fill="#ffb199"/>
+<path d="M770 306H812V322H768Z" fill="#30211d"/>
+<g id="w"><path d="M254 340a62 62 0 0 1 124 0Z" fill="#30120f"/><circle cx="316" cy="334" r="47" fill="#0c0b0a" stroke="#4a4541" stroke-width="2"/><circle cx="316" cy="334" r="31" fill="#d8d2cc"/><path d="M316 303a31 31 0 0 1 0 62Z" fill="#a39a93"/><path d="M316 308V360M291 321 341 347M341 321 291 347" stroke="#4b423d" stroke-width="7"/><circle cx="316" cy="334" r="8" fill="#1b1614"/></g>
+<use href="#w" x="384"/>
+<path d="M590 300C620 400 760 402 850 356" fill="none" stroke="#000" stroke-width="11"/>
+<path d="M590 300C620 400 760 402 850 356" fill="none" stroke="#3fae6a" stroke-width="7"/>
+<path d="M590 300C620 400 760 402 850 356" fill="none" stroke="#ffcf24" stroke-width="7" stroke-dasharray="13 13"/>
+<rect x="574" y="284" width="32" height="20" rx="4" fill="#1b1614"/>
+<path d="M850 250H980Q986 250 986 256V346H844V256Q844 250 850 250Z" fill="#6b6561"/><path d="M853 259H977V338H853Z" fill="#fff"/>
+<path d="M832 346H998L990 360H840Z" fill="#b9b0a9"/>
+<text x="915" y="291" text-anchor="middle" font-family="Overpass Mono,Consolas,monospace" font-weight="600" font-size="21" fill="#c9281c">7F 2E 31</text>
+<text x="915" y="318" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="600" font-size="16" fill="#1c1512">Out of range</text>
+</svg>
+</header>
+<main>
+<section class="band" id="work"><div class="in">
+<h2>Testing where mistakes cost money</h2>
+<p class="lead">I've been a QA engineer at Simform Solutions since January 2023. I build Playwright frameworks in Python, test across the interface, API and database, and run the suites in CI. That cut regression effort by an estimated 30 to 40%.</p>
+<div class="jobs">
+<div class="job"><h3>Real estate investment platform<span style="font-size:16px;font-weight:400;margin-top:6px">June 2023 to now</span></h3><p>I lead end-to-end testing and automated the full investment lifecycle: market transactions, wallets and order management.</p></div>
+<div class="job"><h3>Real-time auction platform<span style="font-size:16px;font-weight:400;margin-top:6px">July 2024 to December 2025</span></h3><p>I built automated checks for live bidding, including last-second bids with many people bidding at once.</p></div>
+<div class="job"><h3>Food and hospitality platform<span style="font-size:16px;font-weight:400;margin-top:6px">August 2025 to July 2026</span></h3><p>I automated ordering, cart and payment flows, and checked each transaction through the API and database.</p></div>
+</div>
+<dl class="kit">
+<div><dt>Automation</dt><dd>Python, Playwright, Page Object Model, pytest</dd></div>
+<div><dt>API, data and load</dt><dd>Postman, SQL, Apache JMeter</dd></div>
+<div><dt>Delivery</dt><dd>Git, GitHub Actions, Jira</dd></div>
+<div><dt>Cloud</dt><dd>Microsoft Azure Administrator Associate (AZ-104) and Azure Fundamentals (AZ-900)</dd></div>
+</dl>
+<p class="edu">I studied electronics and communication engineering (B.Tech) at Arya College of Engineering and IT, Jaipur.</p>
+</div></section>
+<section class="band" id="project" style="padding-top:0"><div class="in">
+<h2>One request, several mistakes, one correct error</h2>
+<p class="lead">My side project is a simulated car controller, or ECU. A car's ECU can return only one error per request. If its checks run in the wrong order, it blames the wrong problem, and testing one fault at a time never shows it. My checker combines faults to catch that.</p>
+<div class="demo">
+<fieldset><legend>Break this write request</legend><div id="faults"></div></fieldset>
+<div>
+<div class="req">Request sent<span class="bytes" id="bytes"></span></div>
+<label for="bug" style="border:0;display:block;min-height:0;margin-bottom:6px">Planted bug in the second ECU</label>
+<select id="bug"></select>
+<div class="two"><div class="ans" id="good"></div><div class="ans" id="bad"></div></div>
+<p id="verdict" aria-live="polite"></p>
+</div></div>
+</div></section>
+<section class="band facts"><div class="in">
+<div><b>103</b>automated tests passing</div>
+<div><b>4 of 4</b>planted bugs caught by combined faults</div>
+<div><b>0 of 4</b>caught by single faults</div>
+</div></section>
+<section class="band" id="next"><div class="in cols">
+<div><h2>How it's built</h2>
+<p>The ECU, the tester and the checker are written in Python with python-can, cantools and pytest. They talk over a virtual CAN bus, and a GitHub Actions workflow is set up to run the tests on every push.</p>
+<p>I built this version with Claude as a coding assistant. I'm working through the concepts lesson by lesson, and writing the C version's application code myself.</p>
+<p>Everything is simulated so far. It hasn't run on real ECU hardware, and the error order is my reference profile, not a certified reading of ISO 14229-1.</p></div>
+<div><h2>Now: the same ECU in C</h2><ol id="road"></ol></div>
+</div></section>
+<section class="band log" id="notes"><div class="in">
+<h2>Notes from the bench</h2>
+<dl>
+<div><dt>Period is not timeout</dt><dd>Period is how often the sender transmits. Timeout is how long the receiver waits. My ten test messages arrived about 0.1 s apart.<br><time datetime="2026-11-22">22 November 2026</time></dd></div>
+<div><dt>A wrong channel fails quietly</dt><dd>Listen on the wrong virtual channel and there's no error. You just receive nothing.<br><time datetime="2026-11-19">19 November 2026</time></dd></div>
+<div><dt>CAN frames are small</dt><dd>A classic frame carries at most 8 data bytes, and a standard ID stops at 0x7FF because it has 11 bits.<br><time datetime="2026-11-19">19 November 2026</time></dd></div>
+</dl></div></section>
+<section class="band" id="contact" data-contact><div class="in"><h2>Get in touch</h2><p class="lead">I'd like to hear from people working in automotive software, testing and embedded systems.</p><div id="links"></div></div></section>
+</main>
+<footer>Sagar Sharma, 2026</footer>
+<script>
+{
+// Add your links here. The Contact section stays hidden until there is at least one.
+// Example: ['GitHub', 'https://github.com/your-username']
+const LINKS=[];
+
+const $=id=>document.getElementById(id);
+if(LINKS.length)$('links').innerHTML=LINKS.map(([n,u])=>`<a class="btn" href="${u}">${n}</a>`).join('');
+else document.querySelectorAll('[data-contact]').forEach(e=>e.hidden=true);
+
+$('road').innerHTML=[['Send a CAN frame every 100 ms','Up next'],['Pack engine signals from the DBC file'],['Task scheduler, then FreeRTOS'],['ISO-TP multi-frame messages'],['Diagnostics server passing the same checker'],['Run it on an ESP32 board']]
+.map(([t,s])=>`<li${s?' class="now"':''}>${t}<span>${s||'Planned'}</span></li>`).join('');
+
+// Same order, codes and request bytes as nrc_checker/scenarios.py
+const ORDER=['session','length','range','security','conditions'];
+const F={session:['Wrong diagnostic session','7F','Service not supported in this session'],length:['Data bytes missing','13','Incorrect message length'],range:['Unknown data identifier','31','Request out of range'],security:['Security still locked','33','Security access denied'],conditions:['Car is moving','22','Conditions not correct']};
+const BUGS=[['range','security','Checks security before range'],['session','length','Checks length before session'],['security','conditions','Checks conditions before security']];
+const on=new Set(['range','security']);
+$('faults').innerHTML=ORDER.map(k=>`<label><input type="checkbox" id="f-${k}"${on.has(k)?' checked':''}><span>${F[k][0]}</span><code>0x${F[k][1]}</code></label>`).join('');
+$('bug').innerHTML=BUGS.map((b,i)=>`<option value="${i}">${b[2]}</option>`).join('');
+const answer=order=>order.find(k=>on.has(k));
+const card=(title,k)=>`<strong>${title}</strong><span class="bytes">${k?'7F 2E '+F[k][1]:'6E F1 99'}</span><small>${k?F[k][2]:'Write accepted'}</small>`;
+const draw=()=>{
+  const [a,b]=BUGS[$('bug').value],swapped=ORDER.map(k=>k===a?b:k===b?a:k);
+  const g=answer(ORDER),w=answer(swapped),n=on.size;
+  $('bytes').textContent='2E '+(on.has('range')?'12 34':'F1 99')+(on.has('length')?'':' 20 26 12 01');
+  $('good').innerHTML=card('Correct ECU',g);$('bad').innerHTML=card('Buggy ECU',w);
+  $('bad').classList.toggle('wrong',g!==w);
+  $('verdict').textContent=g!==w?'Bug caught. The two ECUs blame different problems.':n===0?'Nothing is wrong, so both ECUs accept the write.':n===1?'Same answer from both. A single fault can\'t reveal the bug.':'Same answer from both. This combination misses the bug, so try another.';
+};
+const sync=()=>{
+  // A default session always relocks the ECU, so that fault implies "security".
+  const s=$('f-session').checked,sec=$('f-security');
+  if(s)sec.checked=true;sec.disabled=s;
+  on.clear();ORDER.forEach(k=>$('f-'+k).checked&&on.add(k));draw();
+};
+$('faults').addEventListener('change',sync);$('bug').addEventListener('change',draw);draw();
+}
+</script>
+</body>
+</html>

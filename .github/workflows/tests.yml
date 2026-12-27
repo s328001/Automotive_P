@@ -19,6 +19,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run tests
         run: python -m pytest --html=reports/test_report.html --self-contained-html
+      - name: Check requirements are covered
+        run: python trace_matrix.py --check
       - name: Run NRC priority checker
         run: python -m nrc_checker --ecu correct --html reports/nrc_report.html
       - name: Upload reports
