@@ -15,7 +15,7 @@ versions of the code behave the same when only one thing is wrong.
 
 | Check | Result |
 | --- | --- |
-| Automated pytest tests | 87 passing |
+| Automated pytest tests | 103 passing |
 | Fault scenarios across 4 UDS services | 44 (13 single-fault, 31 combined-fault) |
 | Planted check-order bugs | 4 of 4 caught by combined-fault scenarios |
 | Same bugs caught by single-fault scenarios | 0 of 4 |
@@ -29,7 +29,10 @@ versions of the code behave the same when only one thing is wrong.
 | `ecu_sim/uds.py` | UDS services, sessions, security access, fault codes and error handling |
 | `ecu_sim/client.py` | Tester that sends raw requests, including deliberately broken ones |
 | `nrc_checker/` | Generates fault combinations, runs them and writes a report |
-| `tests/` | CAN timing, signal, UDS and NRC priority tests |
+| `firmware/` | The ECU in C behind a CAN hardware abstraction layer, in progress (see [FIRMWARE.md](FIRMWARE.md)) |
+| `bench/` | Python side of the CAN link to the C firmware, plus a frame listener |
+| [REQUIREMENTS.md](REQUIREMENTS.md) | Each requirement and the tests that prove it, checked in CI |
+| `tests/` | CAN timing, signal, UDS, NRC priority, session timeout and lockout delay tests |
 | `.github/workflows/tests.yml` | Runs the tests and checker on every push |
 
 UDS services covered: `0x10`, `0x14`, `0x19`, `0x22`, `0x27`, `0x2E`, `0x3E`.
@@ -73,6 +76,7 @@ python -m nrc_checker --ecu security-before-range --html reports/buggy_report.ht
   paid ISO 14229-1 standard.
 - The bugs found so far were planted on purpose. No defect in a third-party UDS stack has been reported yet.
 - The security key algorithm is a demo and is not secure.
+- The 5 s session timeout and 10 s lockout delay are this project's settings. Real ECUs take them from their specification.
 
 ## Learning
 

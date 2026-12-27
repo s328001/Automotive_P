@@ -61,6 +61,13 @@ It defines which bytes of a CAN message hold each signal and how to convert them
 
 **Done when** your own test passes.
 
+## Sitting 9: Timing
+
+- [ ] Read `_update_timers` in `ecu_sim/uds.py`.
+- [ ] Read `FakeClock` and the first two tests in `tests/test_timing.py`.
+
+**Done when** you can explain why a tester sends `3E 80`, and why each limit is tested just before and at the boundary.
+
 ## Interview questions
 
 1. **What problem does this solve?** It checks that an ECU returns the correct error when one request breaks several rules.

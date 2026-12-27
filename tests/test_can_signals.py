@@ -28,11 +28,13 @@ def decode(frame):
     )
 
 
+@pytest.mark.req("REQ-CAN-01")
 def test_engine_data_arrives_within_200ms_of_start(monitor, channel):
     with SimulatedEcu(channel):
         assert monitor.recv(timeout=0.2) is not None
 
 
+@pytest.mark.req("REQ-CAN-02")
 def test_engine_data_cycle_time(monitor, channel):
     with SimulatedEcu(channel):
         frames = engine_frames(monitor, 11)
@@ -42,12 +44,14 @@ def test_engine_data_cycle_time(monitor, channel):
     assert max(gaps) < MAX_SINGLE_GAP
 
 
+@pytest.mark.req("REQ-CAN-03")
 def test_engine_data_has_8_bytes(monitor, channel):
     with SimulatedEcu(channel):
         frame = engine_frames(monitor, 1)[0]
     assert frame.dlc == 8
 
 
+@pytest.mark.req("REQ-CAN-04")
 @pytest.mark.parametrize("speed", [0.0, 72.5, 120.25, 250.0])
 def test_vehicle_speed_signal(monitor, channel, speed):
     with SimulatedEcu(channel) as ecu:
@@ -59,6 +63,7 @@ def test_vehicle_speed_signal(monitor, channel, speed):
     assert decode(frame)["VehicleSpeed"] == pytest.approx(speed)
 
 
+@pytest.mark.req("REQ-CAN-04")
 def test_rpm_and_coolant_signals(monitor, channel):
     with SimulatedEcu(channel) as ecu:
         ecu.engine_rpm = 3000.5

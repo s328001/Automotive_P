@@ -11,7 +11,7 @@ import can
 import cantools
 import isotp
 
-from .uds import DEFAULT_CHECK_ORDER, UdsServer
+from .uds import DEFAULT_CHECK_ORDER, S3_TIMEOUT, UdsServer
 
 DBC_PATH = Path(__file__).resolve().parent.parent / "dbc" / "engine.dbc"
 REQUEST_ID = 0x7E0
@@ -27,10 +27,11 @@ class SimulatedEcu:
         channel: str,
         check_order: Sequence[str] = DEFAULT_CHECK_ORDER,
         cycle_time: float = 0.1,
+        s3_timeout: float = S3_TIMEOUT,
     ) -> None:
         self.channel = channel
         self.cycle_time = cycle_time
-        self.server = UdsServer(check_order)
+        self.server = UdsServer(check_order, s3_timeout=s3_timeout)
         self.engine_rpm = 850.0
         self.coolant_temp = 90
         self._message = cantools.database.load_file(str(DBC_PATH)).get_message_by_name(
